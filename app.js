@@ -24,7 +24,7 @@ const books= [
     },
 ]
 
-//landing route
+// default route
 
 app.get("/",(req,res)=>{
     res.json({
@@ -67,7 +67,40 @@ app.post("/add",(req,res)=>{
     })
 })
 
+//update a book
+app.put("/update/:id",(req,res)=>{
+    const updatedbooks = books.find(booksitem=> booksitem.id === req.params.id)
+    if (updatedbooks) {
+            updatedbooks.title = req.body.title || updatedbooks.title
+            res.status(200).json({
+                message: `book id ${req.params.id} updated successfully!`,
+                data: updatedbooks
+            })
+    } else {
+        res.status(404).json({
+            message: "book id  not found!"
+        })
+
+    }
+});
+
+//delete a book
+app.delete("/delete/:id",(req,res)=>{
+    const indexofcurrentbook=books.findIndex(item=> item.id === req.params.id)
+    if (indexofcurrentbook !== -1) {
+
+        const deletedbook =books.splice(indexofcurrentbook,1)
+        res.status(200).json({
+            message: "book deleted successfully",
+            data: deletedbook
+        })
+    } else {
+        res.status(404).json({
+            message: "book id  not found!"
+        })
+    }
+})
 const port =3000
 app.listen(port ,()=>{
-    console.log(`app is running on port ${port}`)   
+    console.log(`app is running on port ${port}`) 
 })
